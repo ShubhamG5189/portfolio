@@ -141,16 +141,6 @@ html { scrollbar-color: #3a3150 var(--night); }
 .split-hover { transition: text-shadow 200ms ease-out; }
 .split-hover:hover { text-shadow: -0.04em 0 var(--split-a), 0.04em 0 var(--split-b); }
 
-/* frame ruler under the work timeline (like a 3D app's timeline) */
-.ruler {
-  background-image:
-    repeating-linear-gradient(90deg, rgb(228 222 240 / 0.35) 0 1px, transparent 1px 200px),
-    repeating-linear-gradient(90deg, rgb(228 222 240 / 0.14) 0 1px, transparent 1px 20px);
-  background-size: 100% 22px, 100% 10px;
-  background-repeat: repeat-x;
-  background-position: 0 0, 0 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .rgb-split::before, .rgb-split::after, .streak { animation: none; }
   .streak { display: none; }
