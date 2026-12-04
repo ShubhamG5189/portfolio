@@ -1,7 +1,6 @@
 import FadeIn from '../components/FadeIn';
 import ContactButton from '../components/ContactButton';
 import LivingPortrait from '../components/LivingPortrait';
-import WelcomeScript from '../components/WelcomeScript';
 import AvailableBadge from '../components/AvailableBadge';
 import { useIntroDone } from '../components/IntroContext';
 import { useFitText } from '../components/useFitText';
@@ -48,15 +47,7 @@ export default function HeroSection() {
         </ul>
       </FadeIn>
 
-      <LivingPortrait ready={ready}>
-        {/* "Welcome", handwritten at the bottom middle of the portrait just after it fades in */}
-        <WelcomeScript
-          start={ready}
-          delay={1.3}
-          className="absolute left-1/2 top-[70%] z-20 w-[48%] -translate-x-1/2 -rotate-[4deg] md:top-[75%] md:w-[44%]"
-        />
-        <span className="sr-only">Welcome</span>
-      </LivingPortrait>
+      <LivingPortrait ready={ready} />
 
       {/* introduction (left) and the one action (right); sits above the diagonal cut.
           The strip spans the full width across the face, so it lets the mouse through to the portrait;
