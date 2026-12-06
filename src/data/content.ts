@@ -305,6 +305,20 @@ export const carousels: Carousel[] = [
       ['07', 'Arnala Fort'],
     ].map(([n, caption]) => ({ src: `${ST}${n}.jpg`, caption })),
   },
+  {
+    slug: 'bacardi-breezer-mumbai',
+    name: 'Bacardi Breezer: Coming to Mumbai',
+    stats: 'Instagram launch series · 5 posts · Photoshop',
+    description: 'A teaser-to-reveal run for Breezer’s Mumbai launch. It opens on a question, introduces the flavours, then lands on the Bacardi Club date with a follow call to close.',
+    ratio: 1,
+    slides: [
+      ['01', 'The teaser: guess what’s coming?'],
+      ['02', 'Say hello to Bacardi Breezer'],
+      ['03', 'Every sip brings you closer to the party'],
+      ['04', 'The reveal: coming to Mumbai'],
+      ['05', 'Don’t miss out on the fun'],
+    ].map(([n, caption]) => ({ src: `/work/bacardi/${n}.jpg`, caption })),
+  },
 ];
 
 export const reels: Reel[] = [
@@ -315,6 +329,43 @@ export const reels: Reel[] = [
   { name: 'Spider-Man’s phuljhadi', caption: 'Marvel Diwali', type: 'video', src: `${MD}spider-man.mp4`, poster: `${MD}spider-man.jpg`, ratio: 4 / 5 },
   { name: 'Groot’s lotus lamp', caption: 'Marvel Diwali', type: 'video', src: `${MD}groot.mp4`, poster: `${MD}groot.jpg`, ratio: 4 / 5 },
 ];
+
+// Reels edited for brands, in their own row with a sound button. Files in /public/work/reels/.
+const RE = '/work/reels/';
+export const editedReels: Reel[] = (
+  [
+    ['04', 'Blowout transformation', 'Envi Salon'],
+    ['10', 'Plated at Indiana Waters', 'Indiana Waters'],
+    ['06', 'POV: you’re a gym trainer', 'Evolve Gym'],
+    ['12', 'Burgundy waves', 'Envi Salon'],
+    ['15', 'Brewers Bay after dark', 'Brewers Bay'],
+    ['02', 'Gel extensions, start to finish', 'Envi Salon'],
+    ['23', 'Dessert in a glass', 'Indiana Waters'],
+    ['25', 'The power look', 'Envi Salon'],
+    ['16', 'Inside the salon', 'Exquise Salon'],
+    ['17', 'Training day', 'Evolve Gym'],
+    ['08', 'Olaplex repair ritual', 'Salon'],
+    ['14', 'Starters worth the trip', 'Indiana Waters'],
+    ['33', 'Brewers Bay, lit up', 'Brewers Bay'],
+    ['03', 'Hair glow-up', 'Salon'],
+    ['24', 'Table service', 'Indiana Waters'],
+    ['05', 'Behind the foils', 'Envi Salon'],
+    ['21', 'Nets session', 'Evolve'],
+    ['30', 'The wash', 'Envi Salon'],
+    ['28', 'Salon in motion', 'Exquise Salon'],
+    ['13', 'Soft brunette waves', 'Salon'],
+    ['22', 'Off the grill', 'Food reel'],
+    ['11', 'Colour in progress', 'Envi Salon'],
+    ['01', 'A day at Exquise Vasai', 'Exquise Salon'],
+    ['32', 'Milk_shake treatment', 'Exquise Salon'],
+    ['18', 'Walk-in confidence', 'Model shoot'],
+    ['20', 'The space', 'Envi Salon'],
+    ['07', 'The product wall', 'Salon'],
+    ['26', 'Hair flip', 'Salon'],
+    ['34', 'Hair spa', 'Envi Salon'],
+    ['09', 'Silk-straight finish', 'Envi Salon'],
+  ] as const
+).map(([n, name, caption]) => ({ name, caption, type: 'video' as const, src: `${RE}${n}.mp4`, poster: `${RE}${n}.jpg` }));
 
 // Toolkit shown under Services (displayed in capitals with / between). Name specific AI tools here if you like.
 export const tools = ['Photoshop', 'After Effects', 'Premiere Pro', 'Blender', 'Procreate', 'AI Tools', 'AI Workflows (MCP)'];

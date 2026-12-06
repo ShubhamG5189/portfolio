@@ -1,7 +1,7 @@
 import { animate, motion, useInView, useMotionValue, useReducedMotion, type PanInfo } from 'framer-motion';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, Heart, MessageCircle, Send, Bookmark } from 'lucide-react';
-import { carousels, reels, site, type Carousel, type Reel } from '../data/content';
+import { ArrowLeft, ArrowRight, Heart, MessageCircle, Send, Bookmark, Volume2, VolumeX } from 'lucide-react';
+import { carousels, editedReels, reels, site, type Carousel, type Reel } from '../data/content';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const HANDLE = (site.socials.find((s) => s.label === 'Instagram')?.href.match(/instagram\.com\/([^/]+)/)?.[1]) ?? site.name;
@@ -33,7 +33,21 @@ export default function SocialSection() {
       </div>
 
       {carousels.map((c, i) => <CarouselShowcase key={c.slug} c={c} flip={i % 2 === 1} reduce={reduce} />)}
-      {reels.length > 0 && <ReelRow reduce={reduce} />}
+      {reels.length > 0 && (
+        <ReelRow
+          items={reels}
+          text={{ eyebrow: 'Reels & stories', title: 'Stop the scroll', blurb: 'The middle one plays, then the next slides in. Swipe, or tap any phone to jump to it.', label: 'Reels and stories' }}
+          reduce={reduce}
+        />
+      )}
+      {editedReels.length > 0 && (
+        <ReelRow
+          items={editedReels}
+          sound
+          text={{ eyebrow: 'Video editing', title: 'Cut for brands', blurb: 'Reels I edited for salons, restaurants, gyms and bars. Turn the sound on to hear the edit land on the beat.', label: 'Edited reels' }}
+          reduce={reduce}
+        />
+      )}
     </section>
   );
 }
@@ -227,9 +241,13 @@ function RoundButton({ label, onClick, children, dark }: { label: string; onClic
 
 const STORY_MS = 5000;
 
-function ReelRow({ reduce }: { reduce: boolean }) {
-  const n = reels.length;
+type RowText = { eyebrow: string; title: string; blurb: string; label: string };
+
+function ReelRow({ items, text, sound = false, reduce }: { items: Reel[]; text: RowText; sound?: boolean; reduce: boolean }) {
+  const n = items.length;
   const [i, setI] = useState(0);
+  // browsers only allow sound after a tap, so reels start muted and the visitor turns it on
+  const [muted, setMuted] = useState(true);
   const row = useRef<HTMLDivElement>(null);
   const inView = useInView(row, { amount: 0.45 });
   const [cw, setCw] = useState(0);
@@ -257,19 +275,24 @@ function ReelRow({ reduce }: { reduce: boolean }) {
       <div className="px-5 sm:px-8 md:px-10">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-[#8c6bff]">Reels & stories · {n} pieces</p>
-            <h3 className="mt-3 font-display text-[clamp(2.25rem,5vw,4.5rem)] font-black uppercase leading-[0.88]">Stop the scroll</h3>
-            <p className="mt-4 max-w-[46ch] font-body text-base leading-relaxed text-ink-soft">The middle one plays, then the next slides in. Swipe, or tap any phone to jump to it.</p>
+            <p className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-[#8c6bff]">{text.eyebrow} · {n} pieces</p>
+            <h3 className="mt-3 font-display text-[clamp(2.25rem,5vw,4.5rem)] font-black uppercase leading-[0.88]">{text.title}</h3>
+            <p className="mt-4 max-w-[46ch] font-body text-base leading-relaxed text-ink-soft">{text.blurb}</p>
           </div>
           <div className="flex gap-2">
+            {sound && (
+              <RoundButton label={muted ? 'Turn sound on' : 'Turn sound off'} onClick={() => setMuted((m) => !m)} dark>
+                {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+              </RoundButton>
+            )}
             <RoundButton label="Previous reel" onClick={prev} dark><ArrowLeft className="h-4 w-4" /></RoundButton>
             <RoundButton label="Next reel" onClick={next} dark><ArrowRight className="h-4 w-4" /></RoundButton>
           </div>
         </div>
       </div>
 
-      <motion.div ref={row} className="relative mt-10 h-[calc(min(290px,62vw)*16/9+3.5rem)] touch-pan-y select-none md:mt-14" onPanEnd={pan} aria-roledescription="carousel" aria-label="Reels and stories">
-        {cw > 0 && reels.map((r, k) => {
+      <motion.div ref={row} className="relative mt-10 h-[calc(min(290px,62vw)*16/9+3.5rem)] touch-pan-y select-none md:mt-14" onPanEnd={pan} aria-roledescription="carousel" aria-label={text.label}>
+        {cw > 0 && items.map((r, k) => {
           // the shortest way round, so the row loops
           let d = k - i;
           if (d > n / 2) d -= n;
@@ -285,7 +308,8 @@ function ReelRow({ reduce }: { reduce: boolean }) {
               transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 220, damping: 30 }}
               aria-hidden={far > 2 ? true : undefined}
             >
-              <ReelCard r={r} active={far === 0} playing={far === 0 && inView} onEnd={next} onPick={() => setI(k)} reduce={reduce} />
+              {/* only the nearby phones are mounted, so a long row doesn't load every video */}
+              {far <= 3 && <ReelCard r={r} active={far === 0} playing={far === 0 && inView} muted={muted || far !== 0} onEnd={next} onPick={() => setI(k)} reduce={reduce} />}
             </motion.div>
           );
         })}
@@ -294,7 +318,7 @@ function ReelRow({ reduce }: { reduce: boolean }) {
   );
 }
 
-function ReelCard({ r, active, playing, onEnd, onPick, reduce }: { r: Reel; active: boolean; playing: boolean; onEnd: () => void; onPick: () => void; reduce: boolean }) {
+function ReelCard({ r, active, playing, muted, onEnd, onPick, reduce }: { r: Reel; active: boolean; playing: boolean; muted: boolean; onEnd: () => void; onPick: () => void; reduce: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   const [progress, setProgress] = useState(0);
   const filled = !r.ratio || Math.abs(r.ratio - 9 / 16) < 0.02;
@@ -307,6 +331,10 @@ function ReelCard({ r, active, playing, onEnd, onPick, reduce }: { r: Reel; acti
     else v.pause();
     if (!active) setProgress(0);
   }, [playing, active]);
+
+  useEffect(() => {
+    if (video.current) video.current.muted = muted;
+  }, [muted]);
 
   // a story picture stays up for a few seconds
   useEffect(() => {
@@ -328,7 +356,7 @@ function ReelCard({ r, active, playing, onEnd, onPick, reduce }: { r: Reel; acti
       ref={video}
       src={r.src}
       poster={r.poster}
-      muted
+      muted={muted}
       playsInline
       preload={active ? 'auto' : 'metadata'}
       loop={reduce}
