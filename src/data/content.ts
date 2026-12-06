@@ -150,6 +150,20 @@ export const projects: Project[] = [
     link: behance('241570267/Beyond-Frames-Cinema-Logo-reveal-trailer'),
   },
   {
+    slug: 'marvel-diwali',
+    name: 'Marvel Diwali',
+    category: 'AI Video & Image',
+    stats: 'AI images · AI video · Festive series',
+    year: '2025',
+    cover: '/work/marvel-diwali/cover.jpg',
+    hoverVideo: '/work/marvel-diwali/hulk-loop.mp4',
+    description: 'A Diwali series with Marvel heroes shrunk to miniature size: Iron Man, Hulk, Deadpool, Spider-Man and Groot lighting diyas and sparklers. Macro, cinematic AI stills, each brought to life as a short video.',
+    media: (['iron-man', 'hulk', 'deadpool', 'spider-man', 'groot'] as const).flatMap((n) => [
+      { type: 'image' as const, src: `/work/marvel-diwali/${n}.jpg` },
+      { type: 'video' as const, src: `/work/marvel-diwali/${n}.mp4` },
+    ]),
+  },
+  {
     slug: 'mbull-engine-launch',
     name: 'mBull Engine Launch',
     category: 'Motion Graphics',
