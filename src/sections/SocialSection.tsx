@@ -1,7 +1,7 @@
 import { animate, motion, useInView, useMotionValue, useReducedMotion, type PanInfo } from 'framer-motion';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Heart, MessageCircle, Send, Bookmark, Volume2, VolumeX } from 'lucide-react';
-import { carousels, editedReels, reels, site, type Carousel, type Reel } from '../data/content';
+import { carousels, editedReels, reels, site, wideCuts, type Carousel, type Reel } from '../data/content';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const HANDLE = (site.socials.find((s) => s.label === 'Instagram')?.href.match(/instagram\.com\/([^/]+)/)?.[1]) ?? site.name;
@@ -48,6 +48,7 @@ export default function SocialSection() {
           reduce={reduce}
         />
       )}
+      {wideCuts.length > 0 && <WideCuts />}
     </section>
   );
 }
@@ -234,6 +235,51 @@ function RoundButton({ label, onClick, children, dark }: { label: string; onClic
     >
       {children}
     </button>
+  );
+}
+
+// ---------------------------------------------------------------- widescreen cuts
+
+// one big player with sound and controls, and a strip of the other cuts to switch to
+function WideCuts() {
+  const [i, setI] = useState(0);
+  const cut = wideCuts[i];
+  return (
+    <div className="mt-24 px-5 sm:px-8 md:mt-32 md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <p className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-[#8c6bff]">Widescreen · {wideCuts.length} pieces</p>
+        <h3 className="mt-3 font-display text-[clamp(2.25rem,5vw,4.5rem)] font-black uppercase leading-[0.88]">Longer cuts</h3>
+        <p className="mt-4 max-w-[46ch] font-body text-base leading-relaxed text-ink-soft">Trailers, teasers, intros and explainers. Press play, sound on.</p>
+
+        <div className="mt-10 grid gap-5 md:mt-14 lg:grid-cols-[minmax(0,1fr)_17rem]">
+          <figure>
+            <div className="overflow-hidden rounded-2xl bg-black shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)]">
+              <video key={cut.src} src={cut.src} poster={cut.poster} controls playsInline preload="metadata" className="aspect-video w-full bg-black" />
+            </div>
+            <figcaption className="mt-3 flex items-baseline justify-between gap-4 font-body">
+              <span className="text-lg font-semibold">{cut.name}</span>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-soft">{cut.caption}</span>
+            </figcaption>
+          </figure>
+          <ol className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+            {wideCuts.map((c, k) => (
+              <li key={c.src} className="shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setI(k)}
+                  aria-label={`Show ${c.name}`}
+                  aria-current={k === i ? 'true' : undefined}
+                  className={`flex w-44 items-center gap-3 rounded-xl p-1.5 text-left transition-all lg:w-full ${k === i ? 'bg-ink text-paper' : 'hover:bg-ink/5'}`}
+                >
+                  <img src={c.poster} alt="" loading="lazy" className="aspect-video w-20 shrink-0 rounded-lg object-cover lg:w-24" />
+                  <span className="font-body text-[13px] font-semibold leading-snug">{c.name}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
   );
 }
 

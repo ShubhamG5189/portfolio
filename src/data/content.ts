@@ -220,6 +220,39 @@ export const projects: Project[] = [
     link: behance('241570503/Digital-Art'),
   },
   {
+    slug: 'fams-day-out',
+    name: 'Fams’ Day Out',
+    category: 'Graphic Design',
+    stats: 'Event invite · Save the date · Photoshop',
+    cover: '/work/synchrony/cover.jpg',
+    description: 'A save-the-date for Synchrony’s family day in Hyderabad. The city skyline rises behind a poolside island, so the invite feels like a holiday before the day even starts.',
+    media: [
+      { type: 'image', src: '/work/synchrony/invite.jpg', caption: 'Save the date' },
+      { type: 'image', src: '/work/synchrony/mockup.jpg', caption: 'Printed mockup' },
+    ],
+  },
+  {
+    slug: 'purple-zero-emissions',
+    name: 'Zero Emissions Buses',
+    category: 'Graphic Design',
+    stats: 'Flyer · Print · Photoshop',
+    cover: '/work/purple-bus/cover.jpg',
+    description: 'A launch flyer for Purple Bus Services’ fully electric fleet. A charging cable wraps the bus in green energy, and the services are listed down the side for a quick read.',
+    media: [
+      { type: 'image', src: '/work/purple-bus/flyer.jpg', caption: 'Flyer' },
+      { type: 'image', src: '/work/purple-bus/mockup.jpg', caption: 'Print mockup' },
+    ],
+  },
+  {
+    slug: 'hospital-landing-page',
+    name: 'Hospital Landing Page',
+    category: 'Graphic Design',
+    stats: 'Web design · Landing page',
+    cover: '/work/hospital-site/cover.jpg',
+    description: 'A landing page for a hospital and holistic therapy centre: care options up top, then why choose us, key numbers, how it works and the team.',
+    media: [{ type: 'image', src: '/work/hospital-site/page.jpg', caption: 'Full page' }],
+  },
+  {
     slug: 'social-media-animation',
     name: 'Social Media Post Animation',
     category: 'Motion Graphics',
@@ -366,6 +399,17 @@ export const editedReels: Reel[] = (
     ['09', 'Silk-straight finish', 'Envi Salon'],
   ] as const
 ).map(([n, name, caption]) => ({ name, caption, type: 'video' as const, src: `${RE}${n}.mp4`, poster: `${RE}${n}.jpg` }));
+
+// Landscape edits, shown as a widescreen strip under the edited reels
+export const wideCuts = (
+  [
+    ['w19', 'Movie trailer', 'Trailer cut'],
+    ['w27', 'Teaser', 'Teaser cut'],
+    ['w31', 'Heavy effects edit', 'VFX & transitions'],
+    ['w29', 'THerDi intro', 'Logo intro'],
+    ['w35', 'Doctor profile', 'Explainer video'],
+  ] as const
+).map(([n, name, caption]) => ({ name, caption, src: `${RE}${n}.mp4`, poster: `${RE}${n}.jpg` }));
 
 // Toolkit shown under Services (displayed in capitals with / between). Name specific AI tools here if you like.
 export const tools = ['Photoshop', 'After Effects', 'Premiere Pro', 'Blender', 'Procreate', 'AI Tools', 'AI Workflows (MCP)'];
