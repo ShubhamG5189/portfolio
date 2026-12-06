@@ -244,15 +244,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'hospital-landing-page',
-    name: 'Hospital Landing Page',
-    category: 'Graphic Design',
-    stats: 'Web design · Landing page',
-    cover: '/work/hospital-site/cover.jpg',
-    description: 'A landing page for a hospital and holistic therapy centre: care options up top, then why choose us, key numbers, how it works and the team.',
-    media: [{ type: 'image', src: '/work/hospital-site/page.jpg', caption: 'Full page' }],
-  },
-  {
     slug: 'social-media-animation',
     name: 'Social Media Post Animation',
     category: 'Motion Graphics',
