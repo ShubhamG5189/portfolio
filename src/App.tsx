@@ -5,6 +5,7 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
 import HeroSection from './sections/HeroSection';
 import WorkSection from './sections/WorkSection';
 import AIWorkSection from './sections/AIWorkSection';
+import SocialSection from './sections/SocialSection';
 import ServicesSection from './sections/ServicesSection';
 import GallerySection from './sections/GallerySection';
 import ContactSection from './sections/ContactSection';
@@ -31,6 +32,7 @@ export default function App() {
         <HeroSection />
         <WorkSection />
         <AIWorkSection />
+        <SocialSection />
         <ServicesSection />
         <GallerySection />
         <ContactSection />

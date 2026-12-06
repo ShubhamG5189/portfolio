@@ -265,5 +265,56 @@ export const projects: Project[] = [
   },
 ];
 
+// ---- Social section: carousels shown in a phone you can swipe, reels/stories in a swipeable row ----
+// Put files in public/work/<folder>/ and list them here. Carousel slides: square (1:1) or 4:5.
+// Reels and stories: 9:16 fills the phone; anything wider (4:5, 1:1) sits on a blurred copy of its poster.
+export type Carousel = {
+  slug: string;
+  name: string;
+  stats: string;        // small line above the title
+  description: string;
+  ratio: number;        // slide width / height: 1 for square, 4 / 5 for portrait posts
+  slides: { src: string; caption?: string }[];
+};
+export type Reel = {
+  name: string;
+  caption?: string;
+  type: 'video' | 'image'; // a story picture shows for a few seconds, a video plays to its end
+  src: string;
+  poster?: string;         // still shown while a video loads, and blurred behind non-9:16 media
+  ratio?: number;          // width / height; leave out for 9:16
+};
+
+const ST = '/work/stranger-things-virar/';
+const MD = '/work/marvel-diwali/';
+
+export const carousels: Carousel[] = [
+  {
+    slug: 'stranger-things-virar',
+    name: 'Stranger Things: Virar Edition',
+    stats: 'Instagram carousel · 7 slides · AI + Photoshop',
+    description: 'A swipe-through tour of Virar after the Upside Down arrives. Each slide is a local landmark, so followers keep swiping to find their own neighbourhood.',
+    ratio: 1,
+    slides: [
+      ['01', 'Virar, from above'],
+      ['02', 'New Viva College'],
+      ['03', 'Yazoo Park'],
+      ['04', 'Global City'],
+      ['05', 'Virar-Vasai Municipal Corporation'],
+      ['06', 'Rajodi Beach'],
+      ['07', 'Arnala Fort'],
+    ].map(([n, caption]) => ({ src: `${ST}${n}.jpg`, caption })),
+  },
+];
+
+export const reels: Reel[] = [
+  { name: 'Iron Man lights up Diwali', caption: 'Marvel Diwali', type: 'video', src: `${MD}iron-man.mp4`, poster: `${MD}iron-man.jpg`, ratio: 4 / 5 },
+  { name: 'Stranger Things: Virar Edition', caption: 'Story poster', type: 'image', src: `${ST}story.jpg` },
+  { name: 'Hulk and the diya', caption: 'Marvel Diwali', type: 'video', src: `${MD}hulk.mp4`, poster: `${MD}hulk.jpg`, ratio: 4 / 5 },
+  { name: 'Deadpool’s sparkler', caption: 'Marvel Diwali', type: 'video', src: `${MD}deadpool.mp4`, poster: `${MD}deadpool.jpg`, ratio: 4 / 5 },
+  { name: 'Spider-Man’s phuljhadi', caption: 'Marvel Diwali', type: 'video', src: `${MD}spider-man.mp4`, poster: `${MD}spider-man.jpg`, ratio: 4 / 5 },
+  { name: 'Groot’s lotus lamp', caption: 'Marvel Diwali', type: 'video', src: `${MD}groot.mp4`, poster: `${MD}groot.jpg`, ratio: 4 / 5 },
+];
+
 // Toolkit shown under Services (displayed in capitals with / between). Name specific AI tools here if you like.
 export const tools = ['Photoshop', 'After Effects', 'Premiere Pro', 'Blender', 'Procreate', 'AI Tools', 'AI Workflows (MCP)'];
