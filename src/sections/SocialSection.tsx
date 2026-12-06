@@ -249,7 +249,7 @@ function WideCuts() {
       <div className="mx-auto max-w-7xl">
         <p className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-[#8c6bff]">Widescreen · {wideCuts.length} pieces</p>
         <h3 className="mt-3 font-display text-[clamp(2.25rem,5vw,4.5rem)] font-black uppercase leading-[0.88]">Longer cuts</h3>
-        <p className="mt-4 max-w-[46ch] font-body text-base leading-relaxed text-ink-soft">Trailers, teasers, intros and explainers. Press play, sound on.</p>
+        <p className="mt-4 max-w-[46ch] font-body text-base leading-relaxed text-ink-soft">Trailers, teasers, intros and effects edits. Press play, sound on.</p>
 
         <div className="mt-10 grid gap-5 md:mt-14 lg:grid-cols-[minmax(0,1fr)_17rem]">
           <figure>

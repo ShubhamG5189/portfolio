@@ -398,7 +398,6 @@ export const wideCuts = (
     ['w27', 'Teaser', 'Teaser cut'],
     ['w31', 'Heavy effects edit', 'VFX & transitions'],
     ['w29', 'THerDi intro', 'Logo intro'],
-    ['w35', 'Doctor profile', 'Explainer video'],
   ] as const
 ).map(([n, name, caption]) => ({ name, caption, src: `${RE}${n}.mp4`, poster: `${RE}${n}.jpg` }));
 
