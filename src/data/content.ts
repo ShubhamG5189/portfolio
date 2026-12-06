@@ -37,6 +37,7 @@ export const portraitFolder = '/portrait/';
 
 export const navLinks = [
   { label: 'Work', href: '#work' },
+  { label: 'AI', href: '#ai-work' },
   { label: 'Services', href: '#services' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Contact', href: '/contact' },
@@ -162,6 +163,24 @@ export const projects: Project[] = [
       { type: 'image' as const, src: `/work/marvel-diwali/${n}.jpg` },
       { type: 'video' as const, src: `/work/marvel-diwali/${n}.mp4` },
     ]),
+  },
+  {
+    slug: 'stranger-things-virar',
+    name: 'Stranger Things: Virar Edition',
+    category: 'AI Video & Image',
+    stats: 'AI images · Social carousel · Photoshop',
+    year: '2025',
+    cover: '/work/stranger-things-virar/cover.jpg',
+    description: "What if the Upside Down reached Virar? A seven-slide social carousel that pulls local landmarks into the Stranger Things world: red lightning, creeping vines and Demogorgons in the fog. AI-generated scenes, finished in Photoshop.",
+    media: [
+      ['01', 'Virar, from above'],
+      ['02', 'New Viva College'],
+      ['03', 'Yazoo Park'],
+      ['04', 'Global City'],
+      ['05', 'Virar-Vasai Municipal Corporation'],
+      ['06', 'Rajodi Beach'],
+      ['07', 'Arnala Fort'],
+    ].map(([n, caption]) => ({ type: 'image' as const, src: `/work/stranger-things-virar/${n}.jpg`, caption })),
   },
   {
     slug: 'mbull-engine-launch',

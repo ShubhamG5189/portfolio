@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import HeroSection from './sections/HeroSection';
 import WorkSection from './sections/WorkSection';
+import AIWorkSection from './sections/AIWorkSection';
 import ServicesSection from './sections/ServicesSection';
 import GallerySection from './sections/GallerySection';
 import ContactSection from './sections/ContactSection';
@@ -29,6 +30,7 @@ export default function App() {
       <main style={{ overflowX: 'clip' }}>
         <HeroSection />
         <WorkSection />
+        <AIWorkSection />
         <ServicesSection />
         <GallerySection />
         <ContactSection />
