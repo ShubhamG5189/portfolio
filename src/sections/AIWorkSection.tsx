@@ -31,7 +31,7 @@ export default function AIWorkSection() {
   };
 
   return (
-    <section id="ai-work" aria-label="AI work" className="relative z-20 overflow-hidden bg-night px-5 pb-24 pt-24 sm:px-8 md:px-10 md:pb-36 md:pt-36">
+    <section id="ai-work" aria-label="AI work" className="relative z-20 overflow-hidden bg-night px-5 pb-[calc(var(--cut)+4rem)] pt-24 sm:px-8 md:px-10 md:pb-[calc(var(--cut)+6rem)] md:pt-36">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(50% 40% at 80% 10%, rgb(140 107 255 / 0.16), transparent 70%)' }} />
       <div className="relative mx-auto max-w-7xl">
         <motion.h2

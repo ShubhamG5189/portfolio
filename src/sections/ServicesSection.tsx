@@ -3,7 +3,7 @@ import { services, tools } from '../data/content';
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="cut-rise relative z-[22] bg-night px-5 pb-28 pt-[calc(var(--cut)+5rem)] sm:px-8 md:px-10 md:pb-40 md:pt-[calc(var(--cut)+7rem)]">
+    <section id="services" className="cut-rise relative z-[22] bg-night px-5 pb-[calc(var(--cut)+4rem)] pt-[calc(var(--cut)+5rem)] sm:px-8 md:px-10 md:pb-[calc(var(--cut)+6rem)] md:pt-[calc(var(--cut)+7rem)]">
       <div className="mx-auto max-w-7xl">
         <h2 className="mb-10 font-display font-black uppercase leading-[0.85] text-mist md:mb-16" style={{ fontSize: 'clamp(3rem, 9vw, 8rem)' }}>
           What I make
