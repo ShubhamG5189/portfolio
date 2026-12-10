@@ -24,7 +24,22 @@ export const site = {
   ],
 };
 
-export const whatsappLink = (text = '') =>
+// The service and industry pages made for Google (written by seo/pages.ts), linked in the footer.
+// Keep this list matching the slugs in seo/pages.ts: the build stops if they differ.
+export const serviceLinks = [
+  { slug: 'graphic-designer-mumbai', label: 'Graphic designer in Mumbai' },
+  { slug: 'social-media-designer-mumbai', label: 'Social media designer' },
+  { slug: 'video-editor-mumbai', label: 'Video & reel editor' },
+  { slug: 'motion-graphics-designer-mumbai', label: 'Motion graphics' },
+  { slug: '3d-artist-mumbai', label: '3D artist' },
+  { slug: 'ai-artist-mumbai', label: 'AI images & video' },
+  { slug: 'social-media-for-salons-mumbai', label: 'For salons' },
+  { slug: 'social-media-for-restaurants-mumbai', label: 'For restaurants & bars' },
+  { slug: 'social-media-for-gyms-mumbai', label: 'For gyms' },
+  { slug: 'brand-launch-and-event-design-mumbai', label: 'For launches & events' },
+];
+
+export const whatsappLink =(text = '') =>
   `https://wa.me/${site.phoneLink.replace(/\D/g, '')}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 
 // The requirements form on /contact. Edit the choices freely.

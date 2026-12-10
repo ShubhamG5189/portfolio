@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { site, services, projects, editedReels, carousels } from './src/data/content';
+import { site, services, projects, editedReels, carousels, serviceLinks } from './src/data/content';
+import { servicePages, renderServicePage, renderSitemap } from './seo/pages';
 
 const URL = 'https://shubhamportfolio.in/';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -62,12 +63,32 @@ function seo(): Plugin {
           .map(([cat, list]) => `<h3>${esc(cat)}</h3><ul>${list.map((p) => `<li><strong>${esc(p.name)}</strong> (${esc(p.stats)}): ${esc(p.description)}</li>`).join('')}</ul>`)
           .join('')}</section>
         <section><h2>Social media work</h2><p>Instagram carousels (${carousels.map((c) => esc(c.name)).join(', ')}) and ${editedReels.length} edited reels for brands including ${brands.map(esc).join(', ')}.</p></section>
+        <section><h2>Services and industries</h2><ul>${servicePages.map((p) => `<li><a href="/${p.slug}">${esc(p.h1)}</a></li>`).join('')}</ul></section>
         <section><h2>Contact</h2><p>Email <a href="mailto:${esc(site.email)}">${esc(site.email)}</a> · Phone ${esc(site.phone)} · ${site.socials.map((s) => `<a href="${esc(s.href)}">${esc(s.label)}</a>`).join(' · ')}</p></section>
       </main>
     </div>`;
 
   return {
     name: 'seo-text',
+    // the service pages and sitemap: written into the build, and served while developing
+    buildStart() {
+      const a = servicePages.map((p) => p.slug).sort().join();
+      const b = serviceLinks.map((l) => l.slug).sort().join();
+      if (a !== b) throw new Error('serviceLinks in src/data/content.ts must list the same slugs as servicePages in seo/pages.ts');
+    },
+    generateBundle() {
+      for (const p of servicePages) this.emitFile({ type: 'asset', fileName: `${p.slug}/index.html`, source: renderServicePage(p) });
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: renderSitemap() });
+    },
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const path = ((req as { url?: string }).url ?? '').split('?')[0].replace(/\/$/, '');
+        const page = servicePages.find((p) => `/${p.slug}` === path);
+        if (page) { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end(renderServicePage(page)); return; }
+        if (path === '/sitemap.xml') { res.setHeader('Content-Type', 'application/xml'); res.end(renderSitemap()); return; }
+        next();
+      });
+    },
     transformIndexHtml(html) {
       return html
         .replace('<!--SEO_SCHEMA-->', `<script type="application/ld+json">${JSON.stringify(schema)}</script>`)

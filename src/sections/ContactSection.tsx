@@ -1,7 +1,7 @@
 import { ArrowUp, ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
 import AnimatedText from '../components/AnimatedText';
 import ContactButton from '../components/ContactButton';
-import { site, whatsappLink } from '../data/content';
+import { serviceLinks, site, whatsappLink } from '../data/content';
 
 // The closing statement, then the ways to get in touch.
 export default function ContactSection() {
@@ -43,7 +43,21 @@ export default function ContactSection() {
         </div>
       </div>
 
-      <footer className="relative mx-auto mt-24 flex max-w-6xl flex-col items-start gap-6 border-t border-mist/15 pt-8 sm:flex-row sm:items-center sm:justify-between md:mt-32">
+      {/* links to the service and industry pages (they help clients and Google find the right work) */}
+      <nav aria-label="Services" className="relative mx-auto mt-24 max-w-6xl md:mt-32">
+        <h3 className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-mist-dim">Hire me for</h3>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {serviceLinks.map((l) => (
+            <li key={l.slug}>
+              <a href={`/${l.slug}`} className="block rounded-full border border-mist/20 px-4 py-2 font-body text-sm text-mist transition-colors duration-200 hover:border-gold hover:text-gold">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <footer className="relative mx-auto mt-10 flex max-w-6xl flex-col items-start gap-6 border-t border-mist/15 pt-8 sm:flex-row sm:items-center sm:justify-between md:mt-32">
         <ul className="flex flex-wrap gap-x-7 gap-y-2">
           {site.socials.map((s) => (
             <li key={s.label}>
