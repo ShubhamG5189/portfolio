@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, typ
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { projects, type Project } from '../data/content';
+import { projects, site, type Project } from '../data/content';
 import ProjectViewer from '../components/ProjectViewer';
 
 // a project opens at #work/<slug>, so the link can be shared and the phone's Back button closes it
@@ -200,7 +200,7 @@ function Panel({
             <motion.div className="h-full w-full" style={reduce ? undefined : { scale: imgScale }}>
               <img
                 src={p.cover}
-                alt=""
+                alt={`${p.name}, ${p.category.toLowerCase()} by ${site.fullName}`}
                 loading={i < 2 ? 'eager' : 'lazy'}
                 className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
               />

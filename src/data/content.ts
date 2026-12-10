@@ -7,6 +7,9 @@
 export const site = {
   // Your name: used in the hero heading, loader, footer and image text
   name: 'shubham',
+  // Your full name and where you work: used for Google (page title, search profile, the text search engines read)
+  fullName: 'Shubham Girkar',
+  location: 'Virar, Mumbai',
   tagline: 'an artist working across every medium a story needs',
   about:
     "With more than five years of experience in design, i focus on branding, web design, and user experience, i truly enjoy working with businesses that aim to stand out and present their best image. Let's build something incredible together!",

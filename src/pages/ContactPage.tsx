@@ -98,7 +98,13 @@ export default function ContactPage() {
   const [copied, setCopied] = useState('');
   const [curtain, setCurtain] = useState(true);
 
-  useEffect(() => { document.title = `Contact — ${site.name[0].toUpperCase()}${site.name.slice(1)}`; }, []);
+  // this page shares index.html with the portfolio, so give search engines its own title, description and address
+  useEffect(() => {
+    document.title = `Contact ${site.fullName} — Hire a Graphic Designer & 3D Artist in Mumbai`;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', `Hire ${site.fullName} for branding, social media design, video editing, motion graphics and 3D work. Based in ${site.location}; working with clients across India.`);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://shubhamportfolio.in/contact');
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', 'https://shubhamportfolio.in/contact');
+  }, []);
 
   // the long form collapses into a short message when sent: bring that message (or the form again) into view
   const briefTop = useRef<HTMLDivElement>(null);

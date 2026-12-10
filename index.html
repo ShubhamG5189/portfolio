@@ -3,16 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shubham — Visual Artist</title>
-    <meta name="description" content="Shubham is a visual artist working across graphic design, motion graphics, 3D and AI art — creating striking, unforgettable work for brands and stories." />
-    <meta name="author" content="Shubham" />
+    <title>Shubham Girkar — Graphic Designer, Motion &amp; 3D Artist in Mumbai</title>
+    <meta name="description" content="Shubham Girkar is a graphic designer, video editor, motion graphics and 3D artist in Virar, Mumbai. Branding, social media posts and reels, 3D renders and AI art for brands." />
+    <meta name="author" content="Shubham Girkar" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <!-- If the site moves to a new address, update this URL in the tags below (canonical, og:url, og:image, twitter:image) and in public/sitemap.xml + public/robots.txt -->
     <link rel="canonical" href="https://shubhamportfolio.in/" />
 
     <!-- link previews (WhatsApp, LinkedIn, Facebook, X, Slack…) — image made by `npm run social` -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Shubham — Visual Artist" />
-    <meta property="og:title" content="Shubham — Visual Artist" />
+    <meta property="og:site_name" content="Shubham Girkar" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Shubham Girkar — Graphic Designer, Motion &amp; 3D Artist" />
     <meta property="og:description" content="Graphic design, motion graphics, 3D and AI art. Step inside the portfolio and meet the living portrait." />
     <meta property="og:url" content="https://shubhamportfolio.in/" />
     <meta property="og:image" content="https://shubhamportfolio.in/og-image.png" />
@@ -20,7 +22,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Shubham, visual artist — design, motion, 3D and AI" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Shubham — Visual Artist" />
+    <meta name="twitter:title" content="Shubham Girkar — Graphic Designer, Motion &amp; 3D Artist" />
     <meta name="twitter:description" content="Graphic design, motion graphics, 3D and AI art." />
     <meta name="twitter:image" content="https://shubhamportfolio.in/og-image.png" />
 
@@ -29,18 +31,16 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0F0B18" />
 
-    <!-- tells search engines who this site is about -->
-    <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"Person","name":"Shubham","jobTitle":"Visual Artist — graphic design, motion graphics, 3D and AI art","url":"https://shubhamportfolio.in/"}
-    </script>
+    <!-- tells search engines who this site is about: filled in from src/data/content.ts when the site is built (see vite.config.ts) -->
+    <!--SEO_SCHEMA-->
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;800;900&family=Barlow:wght@400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
-    <noscript><p style="font-family:sans-serif;padding:2rem;color:#e4def0;background:#0f0b18">This portfolio needs JavaScript to show its 3D portrait and animations.</p></noscript>
+    <!-- the text inside #root is what search engines read first; the app replaces it as soon as it starts -->
+    <div id="root"><!--SEO_TEXT--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -60,7 +60,7 @@ export default function HeroSection() {
             </span>
           </a>
           {/* what I do, one discipline per beat; the name itself is the giant backdrop behind the portrait */}
-          <h1 aria-label={`${name}: artist in graphic design, motion, 3D and AI`} className="font-display text-[clamp(1.35rem,2.6vw,2.4rem)] font-black uppercase leading-[0.92]">
+          <h1 aria-label={`${site.fullName}: artist in graphic design, motion, 3D and AI, based in ${site.location}`} className="font-display text-[clamp(1.35rem,2.6vw,2.4rem)] font-black uppercase leading-[0.92]">
             {[['Design', 'Motion'], ['3D', 'AI']].map(([a, b]) => (
               <span key={a} className="block whitespace-nowrap">
                 {a} <span className="text-[#b9782a]">·</span> {b}
