@@ -24,6 +24,25 @@ export const site = {
   ],
 };
 
+// ===== PROOF =====
+// Brands you have actually made work for, shown as a strip above "What I make".
+// Only list real clients. Add one by writing a new line like the others.
+export const brands: { name: string; what: string }[] = [
+  { name: 'Envi Salon', what: 'Reels' },
+  { name: 'Exquise Salon', what: 'Reels' },
+  { name: 'Evolve', what: 'Reels' },
+  { name: 'Indiana Waters', what: 'Reels' },
+  { name: 'Brewers Bay', what: 'Reels' },
+  // Add these only if they were paid client work, not practice or concept pieces:
+  // { name: 'Bacardi', what: 'Launch posts' },
+  // { name: 'Mahindra', what: 'Launch films' },
+];
+
+// Real words from real clients, shown under the brands strip. The block stays hidden while this is empty.
+// Paste a client's message (with their OK), e.g.:
+// { quote: 'The client’s exact words', name: 'Their name', role: 'Their role', company: 'Their business' },
+export const testimonials: { quote: string; name: string; role: string; company: string }[] = [];
+
 // The service and industry pages made for Google (written by seo/pages.ts), linked in the footer.
 // Keep this list matching the slugs in seo/pages.ts: the build stops if they differ.
 export const serviceLinks = [

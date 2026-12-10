@@ -1,10 +1,12 @@
 import { Fragment } from 'react';
 import { services, tools } from '../data/content';
+import Proof from '../components/Proof';
 
 export default function ServicesSection() {
   return (
     <section id="services" className="cut-rise relative z-[22] bg-night px-5 pb-[calc(var(--cut)+4rem)] pt-[calc(var(--cut)+5rem)] sm:px-8 md:px-10 md:pb-[calc(var(--cut)+6rem)] md:pt-[calc(var(--cut)+7rem)]">
       <div className="mx-auto max-w-7xl">
+        <Proof />
         <h2 className="mb-10 font-display font-black uppercase leading-[0.85] text-mist md:mb-16" style={{ fontSize: 'clamp(3rem, 9vw, 8rem)' }}>
           What I make
         </h2>
