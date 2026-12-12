@@ -133,6 +133,7 @@ export type Project = {
   hoverVideo?: string; // plays while the cursor is on the card
   description: string; // a few sentences shown in the viewer
   media: Media[];      // shown in the viewer, in this order
+  shots?: { src: string; caption: string }[]; // short cut shots (.mp4), shown as a grid under the main media
   link?: string;       // e.g. the Behance page, shown as a button in the viewer
 };
 
@@ -175,6 +176,27 @@ export const projects: Project[] = [
     description: 'A lineup of Lamborghini cars, modelled, lit and rendered in Blender.',
     media: [{ type: 'image', src: pic('8e7dd4239175939.69243219c6666.png') }],
     link: behance('239175939/Lamborghini-lineup'),
+  },
+  {
+    slug: 'aurum-perfume',
+    name: 'AURUM Perfume Commercial',
+    category: '3D & Renders',
+    stats: 'Product film · 3D animation · Blender',
+    year: '2026',
+    cover: '/work/aurum/cover.jpg',
+    hoverVideo: '/work/aurum/loop.mp4',
+    description: 'A 3D product commercial for AURUM perfume. A gold-capped glass bottle on a marble plinth, with floating pearls, a spray of mist and a liquid fill, modelled, simulated, lit and rendered in Blender. The main animation plays first, with the cut shots below it.',
+    media: [
+      { type: 'video', src: '/work/aurum/film.mp4', caption: 'AURUM, the full animation' },
+    ],
+    shots: [
+      ['pan', 'Pan'],
+      ['arch', 'Hero'],
+      ['cap-open', 'Cap opening'],
+      ['hover', 'Hover'],
+      ['cap', 'Cap detail'],
+      ['top', 'Top angle'],
+    ].map(([f, caption]) => ({ src: `/work/aurum/${f}.mp4`, caption })),
   },
   {
     slug: 'beyond-frames-cinema',

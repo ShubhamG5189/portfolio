@@ -142,6 +142,34 @@ export default function ProjectViewer({ slug, onClose, onGo }: { slug: string; o
               </motion.figure>
             ))}
 
+            {/* cut shots: a numbered grid under the main film */}
+            {p.shots && p.shots.length > 0 && (
+              <section aria-label="Cut shots" className="mt-4 md:mt-6">
+                <div className="flex items-baseline justify-between border-t border-mist/15 pt-5">
+                  <h3 className="font-display text-2xl font-black uppercase text-mist md:text-3xl">Cut shots</h3>
+                  <span className="font-body text-xs font-semibold uppercase tracking-[0.18em] text-mist-dim">{p.shots.length} shots</span>
+                </div>
+                <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5">
+                  {p.shots.map((s, n) => (
+                    <motion.figure
+                      key={`${p.slug}-shot-${n}`}
+                      className="min-w-0"
+                      initial={{ opacity: 0, y: 30 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, root: scroller, amount: 0.2 }}
+                      transition={{ duration: 0.6, ease: EASE, delay: (n % 2) * 0.08 }}
+                    >
+                      <video src={s.src} autoPlay muted loop playsInline preload="metadata" aria-label={`${p.name}: ${s.caption}`} className="block aspect-video w-full rounded-[10px] bg-black object-cover" />
+                      <figcaption className="mt-2 flex gap-2 font-body text-sm text-mist-dim">
+                        <span className="font-semibold tabular-nums text-gold">{String(n + 1).padStart(2, '0')}</span>
+                        {s.caption}
+                      </figcaption>
+                    </motion.figure>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {/* step to the neighbours */}
             {projects.length > 1 && (
               <nav aria-label="More projects" className="mt-8 grid grid-cols-2 gap-4 border-t border-mist/15 pt-6">
